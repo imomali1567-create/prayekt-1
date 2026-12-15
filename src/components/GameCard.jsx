@@ -7,12 +7,13 @@ function GameCard({
   emoji,
   genre,
   isTop,
+  isFavorite,
   onRename,
   onDelete,
   onToggleTop,
+  onToggleFavorite,
 }) {
   const [likes, setLikes] = useState(0)
-  const [sevimli, setSevimli] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
   const [draftName, setDraftName] = useState(name)
 
@@ -33,7 +34,7 @@ function GameCard({
   }
 
   return (
-    <article className={`game-card ${sevimli ? 'game-card--favorite' : ''}`}>
+    <article className={`game-card ${isFavorite ? 'game-card--favorite' : ''}`}>
       <div className="game-card__top-row">
         <div className="game-card__emoji" aria-hidden="true">
           {emoji}
@@ -108,11 +109,11 @@ function GameCard({
           </button>
           <button
             type="button"
-            className={`game-card__btn ${sevimli ? 'game-card__btn--active' : ''}`}
-            onClick={() => setSevimli((prev) => !prev)}
-            aria-pressed={sevimli}
+            className={`game-card__btn ${isFavorite ? 'game-card__btn--active' : ''}`}
+            onClick={() => onToggleFavorite(id)}
+            aria-pressed={isFavorite}
           >
-            {sevimli ? '⭐ Sevimli' : '☆ Sevimli'}
+            {isFavorite ? '⭐ Sevimlida' : '⭐ Sevimliga'}
           </button>
         </div>
       </div>
