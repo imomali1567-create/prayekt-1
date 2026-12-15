@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import GameCard from './components/GameCard'
+import UsersList from './components/UsersList'
 import './App.css'
 
 const initialGames = [
@@ -202,6 +203,8 @@ function App() {
           ))}
         </section>
       )}
+
+      <UsersList />
     </main>
   )
 }
