@@ -8,11 +8,12 @@
 
 .app__header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 
 .app__header h1 {
   margin: 14px 0 10px;
+  line-height: 1.2;
 }
 
 .app__badge {
@@ -31,6 +32,86 @@
   color: var(--text);
 }
 
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--social-bg);
+}
+
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.add-form__input {
+  flex: 1 1 180px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 14px;
+}
+
+.add-form__input--emoji {
+  flex: 0 0 64px;
+  text-align: center;
+}
+
+.add-form__submit,
+.filter-btn,
+.game-card__save-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-form__submit:hover,
+.filter-btn:hover,
+.game-card__save-btn:hover {
+  border-color: var(--accent);
+}
+
+.toolbar__filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-btn--active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.add-form__error {
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.empty-state {
+  padding: 48px 24px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-h);
+  border-radius: 16px;
+  border: 1px dashed var(--border);
+  background: var(--social-bg);
+}
+
 .games-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -40,8 +121,8 @@
 .game-card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 22px;
+  gap: 14px;
+  padding: 20px;
   border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--social-bg);
@@ -62,15 +143,54 @@
   box-shadow: 0 8px 20px -6px rgba(234, 179, 8, 0.25);
 }
 
+.game-card__top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .game-card__emoji {
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   border-radius: 14px;
   display: grid;
   place-items: center;
-  font-size: 30px;
+  font-size: 28px;
   background: var(--accent-bg);
   border: 1px solid var(--accent-border);
+}
+
+.game-card__controls {
+  display: flex;
+  gap: 6px;
+}
+
+.game-card__icon-btn {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.game-card__icon-btn:hover {
+  border-color: var(--accent-border);
+  color: var(--text-h);
+}
+
+.game-card__icon-btn--top {
+  border-color: #eab308;
+  background: rgba(234, 179, 8, 0.16);
+  color: #a16207;
+}
+
+.game-card__icon-btn--danger:hover {
+  border-color: #ef4444;
+  color: #ef4444;
 }
 
 .game-card__body {
@@ -103,6 +223,22 @@
   color: var(--accent);
   background: var(--accent-bg);
   border: 1px solid var(--accent-border);
+}
+
+.game-card__edit-form {
+  display: flex;
+  gap: 6px;
+}
+
+.game-card__edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-border);
+  background: var(--bg);
+  color: var(--text-h);
+  font-size: 14px;
 }
 
 .game-card__players {
@@ -154,7 +290,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .game-card__btn--active {
+  .game-card__btn--active,
+  .game-card__icon-btn--top {
     color: #fde047;
   }
 }
