@@ -1,0 +1,117 @@
+.app {
+  width: 100%;
+  padding: 48px 32px 64px;
+  box-sizing: border-box;
+  text-align: left;
+  flex-grow: 1;
+}
+
+.app__header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.app__header h1 {
+  margin: 14px 0 10px;
+}
+
+.app__badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+
+.app__subtitle {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--social-bg);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow);
+}
+
+.game-card__emoji {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+
+.game-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.game-card__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.game-card__genre {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+
+.game-card__players {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.game-card__label {
+  color: var(--text-h);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 32px 16px 48px;
+  }
+}
+
