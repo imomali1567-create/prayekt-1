@@ -1,4 +1,4 @@
-function GameCard({ name, players, emoji, genre }) {
+function GameCard({ name, emoji, rating }) {
   return (
     <article className="game-card">
       <div className="game-card__emoji" aria-hidden="true">
@@ -7,11 +7,8 @@ function GameCard({ name, players, emoji, genre }) {
       <div className="game-card__body">
         <div className="game-card__header">
           <h2 className="game-card__title">{name}</h2>
-          <span className="game-card__genre">{genre}</span>
+          <span className="game-card__rating">⭐ {rating}</span>
         </div>
-        <p className="game-card__players">
-          <span className="game-card__label">O‘yinchilar:</span> {players}
-        </p>
       </div>
     </article>
   )
